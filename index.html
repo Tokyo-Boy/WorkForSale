@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GigStream | Freelance Talent Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        .crayon-font { font-family: 'Comic Sans MS', 'Comic Sans', cursive; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 overflow-x-hidden">
+
+    <nav class="bg-white border-b sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 flex justify-between items-center h-16">
+            <a href="index.html" class="text-xl font-black text-emerald-600 tracking-tighter">GIGSTREAM</a>
+            
+            <div class="hidden lg:flex flex-1 mx-8 max-w-md">
+                <input type="text" placeholder="Search for any service..." class="w-full border rounded-l-lg px-4 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                <button class="bg-emerald-600 text-white px-4 rounded-r-lg hover:bg-emerald-700 transition"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="hidden md:flex gap-6 font-semibold text-sm items-center text-gray-600">
+                <a href="about.html" class="hover:text-emerald-600">About</a>
+                <a href="#" class="text-emerald-600">Become a Seller</a>
+                <a href="#" class="bg-emerald-600 text-white px-5 py-2 rounded-md hover:bg-emerald-700 transition">Join</a>
+            </div>
+
+            <button id="mobileMenuBtn" class="md:hidden text-2xl text-gray-700 focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t p-4 flex flex-col gap-4 shadow-lg animate-fade-in">
+            <input type="text" placeholder="Search..." class="w-full border rounded-lg px-4 py-3 bg-gray-50">
+            <a href="about.html" class="text-lg font-bold border-b pb-2">About GigStream</a>
+            <a href="#" class="text-lg font-bold border-b pb-2">Sign In</a>
+            <a href="#" class="bg-emerald-600 text-white text-center py-3 rounded-lg font-bold">Join Now</a>
+        </div>
+    </nav>
+
+    <header class="relative h-[450px] flex items-center overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1200" class="absolute inset-0 w-full h-full object-cover" alt="Hero">
+        <div class="absolute inset-0 bg-gradient-to-r from-emerald-950/90 via-emerald-900/40 to-transparent"></div>
+        <div class="relative max-w-7xl mx-auto px-6 text-white w-full">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 max-w-2xl leading-tight animate-fade-in">Find the perfect <span class="text-emerald-400 italic">professional</span> for any task.</h1>
+            <p class="text-lg md:text-xl mb-8 text-gray-200 animate-fade-in" style="animation-delay: 0.2s">From Software Engineering to Crayon Masterpieces.</p>
+            <div class="flex flex-col sm:flex-row gap-4 animate-fade-in" style="animation-delay: 0.3s">
+                <button class="bg-emerald-500 hover:bg-emerald-600 px-10 py-4 rounded-lg font-bold transition shadow-lg shadow-emerald-900/20">Find Talent</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 md:px-6 py-16">
+        <div class="flex justify-between items-end mb-10">
+            <h2 class="text-3xl font-bold">Trending Services</h2>
+            <a href="#" class="text-emerald-600 font-bold hover:underline hidden sm:block">View All</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+            <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer group" onclick="window.location.href='gig.html'">
+                <div class="relative h-52 bg-amber-50 flex items-center justify-center">
+                    <img src="https://img.freepik.com/premium-photo/childs-drawing-happy-family-sun-house-grass-white-background_1227545-2187.jpg" class="h-full w-full object-contain p-4 group-hover:scale-110 transition duration-500">
+                    <span class="absolute top-3 left-3 bg-red-500 text-white text-[10px] px-2 py-1 rounded font-black tracking-widest uppercase">Elite Artist</span>
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center gap-2 mb-3">
+                        <img src="https://ui-avatars.com/api/?name=Billy+K&background=f472b6&color=fff" class="w-6 h-6 rounded-full border border-gray-100">
+                        <span class="text-xs font-bold text-gray-700">billy_the_kid_pro</span>
+                    </div>
+                    <h3 class="font-bold text-gray-800 line-clamp-2 h-12 mb-4 group-hover:text-emerald-600">I will draw your corporate logo using high-end Crayola for a professional 5-year-old aesthetic</h3>
+                    <div class="flex items-center justify-between border-t pt-4">
+                        <span class="text-sm font-bold"><i class="fa-solid fa-star text-yellow-400"></i> 5.0 <span class="text-gray-400 font-normal">(142)</span></span>
+                        <div class="text-right leading-none">
+                            <span class="text-[9px] text-gray-400 font-bold">STARTING AT</span>
+                            <p class="text-lg font-black text-gray-900">$125</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden hover:shadow-xl transition duration-300 cursor-pointer group" onclick="window.location.href='gig.html'">
+                <div class="h-52 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=500" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center gap-2 mb-3">
+                        <img src="https://ui-avatars.com/api/?name=Sarah+M&background=10b981&color=fff" class="w-6 h-6 rounded-full">
+                        <span class="text-xs font-bold text-gray-700">sarah_codes</span>
+                    </div>
+                    <h3 class="font-bold text-gray-800 line-clamp-2 h-12 mb-4 group-hover:text-emerald-600">I will build a high-converting landing page for your SaaS product</h3>
+                    <div class="flex items-center justify-between border-t pt-4">
+                        <span class="text-sm font-bold"><i class="fa-solid fa-star text-yellow-400"></i> 4.9 <span class="text-gray-400 font-normal">(89)</span></span>
+                        <div class="text-right leading-none">
+                            <span class="text-[9px] text-gray-400 font-bold">STARTING AT</span>
+                            <p class="text-lg font-black text-gray-900">$250</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-white py-16 mt-12">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-gray-800 pb-12">
+            <div class="col-span-1 md:col-span-1">
+                <h4 class="text-2xl font-black text-emerald-500 mb-4">GIGSTREAM</h4>
+                <p class="text-gray-400 text-sm leading-relaxed">The global marketplace for everyone. Whether you need an API or a crayon sketch, we've got you covered.</p>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Company</h5>
+                <ul class="text-gray-400 text-sm space-y-3">
+                    <li><a href="about.html" class="hover:text-emerald-400">About Us</a></li>
+                    <li><a href="about.html" class="hover:text-emerald-400">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-emerald-400">Trust & Safety</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Support</h5>
+                <ul class="text-gray-400 text-sm space-y-3">
+                    <li><a href="#" class="hover:text-emerald-400">Help Center</a></li>
+                    <li><a href="#" class="hover:text-emerald-400">Buying on GigStream</a></li>
+                    <li><a href="#" class="hover:text-emerald-400">Selling on GigStream</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Join Our News</h5>
+                <div class="flex">
+                    <input type="email" placeholder="Your email" class="bg-gray-800 border-none rounded-l-lg px-4 py-2 w-full text-sm outline-none">
+                    <button class="bg-emerald-600 px-4 py-2 rounded-r-lg hover:bg-emerald-700"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 pt-8 text-center text-gray-500 text-xs">
+            &copy; 2026 GigStream Inc. Designed for professionals by professionals.
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const menu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+    </script>
+</body>
+</html>

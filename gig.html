@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gig Details | GigStream</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .modal-overlay { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px); }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        .animate-slide-up { animation: slideUp 0.3s ease-out; }
+    </style>
+</head>
+<body class="bg-white text-gray-900 pb-20 lg:pb-0">
+
+    <nav class="border-b sticky top-0 bg-white/95 backdrop-blur-sm z-50">
+        <div class="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
+            <a href="index.html" class="text-emerald-600 font-bold flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> <span class="hidden sm:inline">Back to Marketplace</span>
+            </a>
+            <div class="flex gap-5 text-gray-400">
+                <i class="fa-solid fa-share-nodes cursor-pointer hover:text-emerald-600"></i>
+                <i id="likeBtn" class="fa-regular fa-heart cursor-pointer transition-colors duration-300"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 lg:px-6 py-6 md:py-10">
+        <div class="flex flex-col lg:flex-row gap-12">
+            
+            <div class="lg:w-2/3">
+                <h1 id="gigTitle" class="text-2xl md:text-4xl font-black mb-6 leading-tight">I will draw your corporate logo using high-end Crayola for a professional 5-year-old aesthetic</h1>
+                
+                <div class="flex items-center gap-4 mb-8 p-4 bg-gray-50 rounded-xl">
+                    <img src="https://ui-avatars.com/api/?name=Billy+K&background=f472b6&color=fff" class="w-12 h-12 rounded-full">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-gray-900 underline">billy_the_kid_pro</span>
+                        </div>
+                        <div class="text-sm font-bold text-yellow-500">
+                            <i class="fa-solid fa-star"></i> 5.0 <span class="text-gray-400 font-normal">(142 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl overflow-hidden border mb-10 bg-amber-50">
+                    <img src="https://img.freepik.com/premium-photo/childs-drawing-happy-family-sun-house-grass-white-background_1227545-2187.jpg" class="w-full">
+                </div>
+
+                <div class="prose max-w-none text-gray-600">
+                    <h3 class="text-xl font-bold text-gray-900">About This Gig</h3>
+                    <p class="mt-4">Using only the finest 64-pack of Crayola, I will translate your corporate vision into a masterpiece.</p>
+                </div>
+            </div>
+
+            <div class="lg:w-1/3">
+                <div class="sticky top-24 border-2 border-emerald-100 rounded-2xl p-6 bg-white shadow-xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="font-black text-gray-400 text-xs uppercase">Masterpiece Package</span>
+                        <span class="text-3xl font-black text-gray-900">$<span id="gigPrice">125</span></span>
+                    </div>
+                    <button onclick="openCheckout()" class="w-full bg-emerald-600 text-white py-4 rounded-xl font-black text-lg hover:bg-emerald-700 transition-all transform hover:-translate-y-1 shadow-lg shadow-emerald-200">
+                        Continue to Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="checkoutModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center px-4">
+        <div class="absolute inset-0 modal-overlay" onclick="closeCheckout()"></div>
+        <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden relative z-10 animate-slide-up">
+            <div class="p-6 border-b flex justify-between items-center">
+                <h2 class="text-xl font-bold">Checkout</h2>
+                <button onclick="closeCheckout()" class="text-gray-400 hover:text-black"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            
+            <div id="orderSummary" class="p-6">
+                <div class="flex gap-4 mb-6">
+                    <div class="w-20 h-20 bg-gray-100 rounded-lg overflow-hidden shrink-0">
+                        <img src="https://img.freepik.com/premium-photo/childs-drawing-happy-family-sun-house-grass-white-background_1227545-2187.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold line-clamp-2">Professional Crayon Logo Masterpiece</p>
+                        <p class="text-emerald-600 font-bold mt-1">$125.00</p>
+                    </div>
+                </div>
+
+                <div class="space-y-3 border-t pt-4">
+                    <div class="flex justify-between text-sm"><span class="text-gray-500">Service Fee</span><span>$5.50</span></div>
+                    <div class="flex justify-between font-bold text-lg pt-2 border-t"><span>Total</span><span>$130.50</span></div>
+                </div>
+
+                <button onclick="confirmOrder()" class="w-full bg-black text-white py-4 rounded-xl font-bold mt-8 hover:bg-gray-800 transition">
+                    Confirm & Pay
+                </button>
+            </div>
+
+            <div id="successState" class="hidden p-12 text-center">
+                <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fa-solid fa-check text-4xl"></i>
+                </div>
+                <h2 class="text-2xl font-black mb-2">Order Placed!</h2>
+                <p class="text-gray-500 mb-8">Billy has been notified and is currently sharpening his crayons.</p>
+                <button onclick="window.location.href='index.html'" class="w-full bg-emerald-600 text-white py-4 rounded-xl font-bold">
+                    Back to Marketplace
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t p-4 flex items-center justify-between z-50">
+        <span class="text-2xl font-black">$125</span>
+        <button onclick="openCheckout()" class="bg-emerald-600 text-white px-10 py-3 rounded-xl font-black">Order Now</button>
+    </div>
+
+    <script>
+        // Modal Logic
+        const modal = document.getElementById('checkoutModal');
+        const orderSummary = document.getElementById('orderSummary');
+        const successState = document.getElementById('successState');
+
+        function openCheckout() {
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent scroll
+        }
+
+        function closeCheckout() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            // Reset modal if they close it
+            setTimeout(() => {
+                orderSummary.classList.remove('hidden');
+                successState.classList.add('hidden');
+            }, 300);
+        }
+
+        function confirmOrder() {
+            // "Processing" effect
+            const btn = event.target;
+            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Processing...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                orderSummary.classList.add('hidden');
+                successState.classList.remove('hidden');
+                
+                // Save to "Order History" (Local Storage)
+                const order = {
+                    item: "Crayon Masterpiece",
+                    price: 125,
+                    date: new Date().toLocaleDateString()
+                };
+                localStorage.setItem('lastOrder', JSON.stringify(order));
+            }, 1500);
+        }
+
+        // Like Button Toggle
+        document.getElementById('likeBtn').addEventListener('click', function() {
+            this.classList.toggle('fa-regular');
+            this.classList.toggle('fa-solid');
+            this.classList.toggle('text-red-500');
+        });
+    </script>
+</body>
+</html>
